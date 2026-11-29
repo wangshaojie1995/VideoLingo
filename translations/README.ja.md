@@ -4,28 +4,30 @@
 
 # フレームごとに世界をつなぐ
 
+<a href="https://trendshift.io/repositories/12200" target="_blank"><img src="https://trendshift.io/api/badge/repositories/12200" alt="Huanshere%2FVideoLingo | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+
 [**English**](/README.md)｜[**简体中文**](/translations/README.zh.md)｜[**繁體中文**](/translations/README.zh-TW.md)｜[**日本語**](/translations/README.ja.md)｜[**Español**](/translations/README.es.md)｜[**Русский**](/translations/README.ru.md)｜[**Français**](/translations/README.fr.md)
 
 </div>
 
 ## 🌟 概要 ([VLを試す！](https://videolingo.io))
 
-VideoLingoは、Netflixクオリティの字幕を生成することを目的とした、オールインワンの動画翻訳、ローカライゼーション、吹き替えツールです。機械的な翻訳や複数行の字幕を排除し、高品質な吹き替えを追加することで、言語の壁を越えた世界的な知識共有を可能にします。
+VideoLingo は Streamlit 上で音声認識、字幕翻訳、分割、吹き替えを統合します。字幕ファイルと、必要に応じて字幕付き・吹き替え動画を生成します。翻訳品質は元の音声、言語、選択したモデルに依存します。
 
 主な機能：
 - 🎥 yt-dlpによるYouTube動画のダウンロード
 
-- **🎙️ WhisperXによる単語レベルの低誤認識字幕認識**
+- Qwen3-ASR + Qwen3-ForcedAligner による単語単位の音声認識と時間整合
 
 - **📝 NLPとAIを活用した字幕セグメンテーション**
 
 - **📚 一貫性のある翻訳のためのカスタム＋AI生成用語**
 
-- **🔄 映画品質のための3ステップ（翻訳-反映-適応）プロセス**
+- 直訳と、任意の振り返り・自然な書き換え
 
-- **✅ Netflixスタンダードの1行字幕のみ**
+- 設定可能な文字数制限による字幕分割
 
-- **🗣️ GPT-SoVITS、Azure、OpenAIなどによる吹き替え**
+- **🗣️ GPT-SoVITS、OpenAI、Edge TTSなどによる吹き替え**
 
 - 🚀 Streamlitでのワンクリック起動と処理
 
@@ -33,22 +35,33 @@ VideoLingoは、Netflixクオリティの字幕を生成することを目的と
 
 - 📝 進捗再開機能付きの詳細なログ記録
 
-類似プロジェクトとの違い：**1行字幕のみ、優れた翻訳品質、シームレスな吹き替え体験**
+- 🔍 モデル検索セレクター — APIからモデル一覧を自動取得、検索・フィルター対応
+
+- ⏯️ タスクコントロール — 処理中いつでも一時停止・再開・中止が可能
+
+文字起こし、翻訳、字幕レイアウト、吹き替えを一つのプロジェクトで扱います。
 
 ## 🎥 デモ
 
 <table>
 <tr>
-<td width="50%">
+<td width="33%">
 
-### ロシア語翻訳
+### デュアル字幕
 ---
-https://github.com/user-attachments/assets/25264b5b-6931-4d39-948c-5a1e4ce42fa7
+https://github.com/user-attachments/assets/a5c3d8d1-2b29-4ba9-b0d0-25896829d951
 
 </td>
-<td width="50%">
+<td width="33%">
 
-### GPT-SoVITS吹き替え
+### Cosy2 ボイスクローン
+---
+https://github.com/user-attachments/assets/e065fe4c-3694-477f-b4d6-316917df7c0a
+
+</td>
+<td width="33%">
+
+### GPT-SoVITS 吹き替え
 ---
 https://github.com/user-attachments/assets/47d965b2-b4ab-4a0b-9d08-b49a7bf3508c
 
@@ -60,50 +73,38 @@ https://github.com/user-attachments/assets/47d965b2-b4ab-4a0b-9d08-b49a7bf3508c
 
 **入力言語サポート（今後追加予定）：**
 
-🇺🇸 英語 🤩 | 🇷🇺 ロシア語 😊 | 🇫🇷 フランス語 🤩 | 🇩🇪 ドイツ語 🤩 | 🇮🇹 イタリア語 🤩 | 🇪🇸 スペイン語 🤩 | 🇯🇵 日本語 😐 | 🇨🇳 中国語* 😊
+🇺🇸 英語 🤩 | 🇷🇺 ロシア語 😊 | 🇫🇷 フランス語 🤩 | 🇩🇪 ドイツ語 🤩 | 🇮🇹 イタリア語 🤩 | 🇪🇸 スペイン語 🤩 | 🇯🇵 日本語 😊 | 🇨🇳 中国語 🤩
 
-> *中国語は現在、句読点強化されたwhisperモデルを使用しています。
-
-**翻訳はすべての言語に対応していますが、吹き替えの言語は選択したTTS方式によって異なります。**
+吹き替え言語は選択した TTS に依存します。
 
 ## インストール
 
-ドキュメント全体を読む必要はありません。[**こちら**](https://share.fastgpt.in/chat/share?shareId=066w11n3r9aq6879r4z0v9rh)でオンラインAIエージェントがサポートします。
+VideoLingo は Windows、macOS（Apple Silicon / Intel）、Linux に対応しています。
 
-> **注意：** NVIDIA GPUを搭載したWindowsユーザーは、インストール前に以下の手順を実行してください：
-> 1. [CUDA Toolkit 12.6](https://developer.download.nvidia.com/compute/cuda/12.6.0/local_installers/cuda_12.6.0_560.76_windows.exe)をインストール
-> 2. [CUDNN 9.3.0](https://developer.download.nvidia.com/compute/cudnn/9.3.0/local_installers/cudnn_9.3.0_windows.exe)をインストール
-> 3. `C:\Program Files\NVIDIA\CUDNN\v9.3\bin\12.6`をシステムPATHに追加
-> 4. コンピュータを再起動
+### ローカル AI エージェントに頼む 🤖
 
-> **注意：** FFmpegが必要です。パッケージマネージャーを使用してインストールしてください：
-> - Windows: ```choco install ffmpeg``` ([Chocolatey](https://chocolatey.org/)経由)
-> - macOS: ```brew install ffmpeg``` ([Homebrew](https://brew.sh/)経由)
-> - Linux: ```sudo apt install ffmpeg``` (Debian/Ubuntu)
+AI エージェントがこのコンピューターを操作できる場合は、次のように伝えてください。
 
-1. リポジトリをクローン
+> GitHub の Huanshere/VideoLingo をこのコンピューターにインストールして起動して。
 
-```bash
-git clone https://github.com/Huanshere/VideoLingo.git
-cd VideoLingo
-```
+### Windows：ダブルクリックでインストール 🎉
 
-2. 依存関係のインストール（`python=3.10`が必要）
+1. [最新リリース](https://github.com/Huanshere/VideoLingo/releases/latest)から **Source code (zip)** をダウンロードし、デスクトップなどに展開してフォルダーを開きます。
+2. `OneKeyStart.bat` をダブルクリックし、ウィンドウを開いたままにします。初回は uv、Python 3.12、アプリの依存関係、FFmpeg を自動でインストールします。インターネット接続が必要です。
+3. インストールが完了すると、VideoLingo がブラウザーで自動的に開きます。サイドバーに API URL、キー、モデルを入力して使い始めてください。
+
+### ソースコードからインストール（Windows・macOS・Linux）
 
 ```bash
-conda create -n videolingo python=3.10.0 -y
-conda activate videolingo
-python install.py
+git clone https://github.com/Huanshere/VideoLingo.git && cd VideoLingo
+uv run start.py
 ```
 
-3. アプリケーションの起動
+次回からは VideoLingo フォルダーで `uv run start.py` を実行します。Apple Silicon は MLX、Intel Mac は CPU で音声認識を行います。Intel Mac の吹き替えでは、既定で元動画の背景音は残らず、新しい音声のみを使用します。
 
-```bash
-streamlit run st.py
-```
+#### Docker（オプション）
 
-### Docker
-または、Docker（CUDA 12.4とNVIDIAドライバーバージョン>550が必要）を使用することもできます。[Dockerドキュメント](/docs/pages/docs/docker.en-US.md)を参照してください：
+Linux の NVIDIA コンテナーには Docker、互換ドライバー、[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) が必要です。イメージは同じ Python 3.12 セットアップとアプリ依存関係を使用し、既定は CUDA 12.8.1/cu128 です。CUDA 12.6 の組み合わせとデータ永続化は [Docker ドキュメント](/docs/pages/docs/docker.en-US.md)を参照してください。
 
 ```bash
 docker build -t videolingo .
@@ -112,31 +113,29 @@ docker run -d -p 8501:8501 --gpus all videolingo
 
 ## API
 VideoLingoはOpenAIライクなAPI形式と様々なTTSインターフェースをサポートしています：
-- LLM: `claude-3-5-sonnet-20240620`, `deepseek-chat(v3)`, `gemini-2.0-flash-exp`, `gpt-4o`, ... (パフォーマンス順)
-- WhisperX: ローカルでwhisperXを実行するか302.ai APIを使用
-- TTS: `azure-tts`, `openai-tts`, `siliconflow-fishtts`, **`fish-tts`**, `GPT-SoVITS`, `edge-tts`, `*custom-tts`(custom_tts.pyで独自のTTSを修正可能！)
-
-> **注意：** VideoLingoは**[302.ai](https://gpt302.saaslink.net/C2oHR9)**と連携しています - すべてのサービス（LLM、WhisperX、TTS）に1つのAPIキーで対応。またはOllamaとEdge-TTSを使用してローカルで無料で実行可能で、APIは不要です！
+- LLM: OpenAI Chat Completions 互換で、処理に必要な構造化 JSON を返せるサービスとモデルを選びます。API URL、キー、モデルはサイドバーで設定します。
+- 音声認識：ローカル Qwen3-ASR + ForcedAligner（既定）、または ElevenLabs、MAI-Transcribe-2 を選択できます。MAI では Azure Speech または OpenRouter のキー（サイドバーで入力）を使用でき、音声は選択したプロバイダーに送信され、料金が発生する場合があります。インストーラーは WhisperX を入れません。バックエンドとして使う場合は [WhisperX（手動インストール）](../docs/pages/docs/whisperx-manual.en-US.md) を参照してください。
+- TTS: OpenAI、Fish Audio、SiliconFlow Fish/CosyVoice2、GPT-SoVITS、Edge TTS、F5-TTS、および `core/tts_backend/custom_tts.py` のカスタムアダプター。
 
 詳細なインストール方法、API設定、バッチモードの説明については、ドキュメントを参照してください：[English](/docs/pages/docs/start.en-US.md) | [中文](/docs/pages/docs/start.zh-CN.md)
 
 ## 現在の制限事項
 
-1. WhisperX文字起こしのパフォーマンスは、アライメントにwav2vacモデルを使用しているため、動画の背景ノイズの影響を受ける可能性があります。大きな背景音楽がある動画の場合は、音声分離強化を有効にしてください。また、wav2vacが数字文字（例：「1」）を発話形式（「one」）にマッピングできないため、数字や特殊文字で終わる字幕は早期に切り捨てられる可能性があります。
+1. 背景雑音と言語別の整合モデルは、認識と単語の時刻に影響します。音声分離が役立つ場合があります。数字や記号の時刻は不確かな場合があるため、生成字幕を確認してください。
 
-2. より弱いモデルを使用すると、レスポンスに厳密なJSON形式が要求されるため、中間プロセスでエラーが発生する可能性があります。このエラーが発生した場合は、`output`フォルダを削除して別のLLMで再試行してください。そうしないと、繰り返し実行時に前回の誤ったレスポンスを読み込んで同じエラーが発生します。
+2. 応答は必要な JSON 構造を満たす必要があります。失敗時は `output/gpt_log/error.json` を確認してください。成功した応答のキャッシュや完了済み出力は再利用されるため、モデル変更だけでは全工程を再生成しません。最初から全出力を削除しないでください。
 
-3. 吹き替え機能は、言語間の発話速度やイントネーションの違い、および翻訳ステップの影響により、100%完璧ではない可能性があります。ただし、このプロジェクトでは発話速度に関する広範なエンジニアリング処理を実装し、可能な限り最高の吹き替え結果を確保しています。
+3. 吹き替えの品質とタイミングは翻訳、TTS、発話速度に依存します。速度調整で自然さや完全な同期が保証されるわけではありません。
 
-4. **多言語ビデオの文字起こし認識は主要言語のみを保持します**。これは、whisperXが単語レベルの字幕を強制的にアライメントする際に単一言語用の特殊モデルを使用し、認識されない言語を削除するためです。
+4. ローカル認識は各音声区間で一つの主要な認識・整合言語を使用します。複数言語が混ざる音声では、すべての言語の文字と時刻が正確になる保証はありません。
 
-5. **複数のキャラクターを個別に吹き替えることはできません**。これは、whisperXの話者区別機能が十分に信頼できないためです。
+5. 吹き替え処理は、話者ごとに異なる声を自動割り当てしません。
 
 ## 📄 ライセンス
 
 このプロジェクトはApache 2.0ライセンスの下で提供されています。以下のオープンソースプロジェクトの貢献に特別な感謝を表します：
 
-[whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
+[Qwen3-ASR](https://github.com/Qwen/Qwen3-ASR), [MLX Audio](https://github.com/Blaizzy/mlx-audio), [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
 
 ## 📬 お問い合わせ
 
@@ -150,4 +149,4 @@ VideoLingoはOpenAIライクなAPI形式と様々なTTSインターフェース�
 
 ---
 
-<p align="center">VideoLingoが役立つと感じた場合は、⭐️をお願いします！</p> 
+<p align="center">VideoLingoが役立つと感じた場合は、⭐️をお願いします！</p>
